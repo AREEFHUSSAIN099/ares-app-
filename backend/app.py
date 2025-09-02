@@ -3,6 +3,12 @@ from flask import Flask, jsonify
 
 app = Flask(__name__)
 
+# Root route → for quick check
+@app.route('/', methods=['GET'])
+def home():
+    return jsonify({"message": "Backend is running! Go to /names to fetch names."})
+
+# /names route → reads names from names.txt
 @app.route('/names', methods=['GET'])
 def get_names():
     try:
